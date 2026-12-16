@@ -1,0 +1,45 @@
+{
+  "name": "mindcare",
+  "version": "1.0.0",
+  "description": "MindCare – Your Mental Wellness Companion for college students",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node tests/run-all.js",
+    "test:syntax": "node tests/syntax-check.js",
+    "test:i18n": "node tests/i18n-check.js",
+    "test:smoke": "node tests/smoke-api.test.js",
+    "test:ui": "node tests/ui-mock.test.js",
+    "test:e2e": "node tests/e2e-mongo.test.js"
+  },
+  "keywords": [
+    "mental-health",
+    "wellness",
+    "college",
+    "express",
+    "mongodb",
+    "spa"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
