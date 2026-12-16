@@ -712,18 +712,78 @@ textarea {
   line-height: 1.2;
 }
 
+/* Full-Screen Login Mode: hides navbar so only the scenic login screen fills 100vw x 100vh */
+body.is-login-screen .top-bar,
+body.is-login-screen .mobile-bottom-nav {
+  display: none;
+}
+
+body.is-login-screen .app-shell {
+  padding-bottom: 0;
+}
+
+body.is-login-screen .main-content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.is-login-screen .view-container {
+  gap: 0;
+}
+
+.login-floating-bar {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 33, 45, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.login-floating-bar .control-select {
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.login-floating-bar .control-select option {
+  color: #161b26;
+}
+
+.login-floating-bar .btn-sm {
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.login-floating-bar .btn-ghost {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
 /* Scenic Glassmorphism Login Card (Matches Reference Design) */
 .auth-scene {
   position: relative;
-  min-height: calc(100vh - 170px);
-  border-radius: 24px;
+  min-height: 100vh;
+  width: 100%;
+  border-radius: 0;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 28px 16px;
   background: linear-gradient(180deg, #b8cad6 0%, #8ea8b8 42%, #536f7e 76%, #243844 100%);
-  box-shadow: var(--shadow-soft);
 }
 
 [data-theme="dark"] .auth-scene {

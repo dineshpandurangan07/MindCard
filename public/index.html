@@ -17,7 +17,7 @@
   />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
-<body>
+<body class="is-login-screen">
   <a href="#main-content" class="skip-link" id="skip-link">Skip to content</a>
 
   <div class="app-shell">
@@ -31,7 +31,7 @@
           </span>
         </button>
 
-        <div class="top-controls">
+        <div class="top-controls" id="top-controls-slot">
           <label for="lang-select" class="sr-only" id="lang-label">Language</label>
           <select id="lang-select" class="control-select" aria-label="Language selector">
             <option value="en">English</option>
@@ -51,6 +51,8 @@
 
       <nav id="desktop-nav" class="desktop-nav" aria-label="Primary Navigation"></nav>
     </header>
+
+    <div id="login-floating-bar" class="login-floating-bar hidden" aria-label="Quick Controls"></div>
 
     <main id="main-content" class="main-content" tabindex="-1">
       <div id="app-view" class="view-container"></div>

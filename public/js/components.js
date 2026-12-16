@@ -2,10 +2,10 @@
   function getNavItems(user) {
     if (!user) {
       return [
+        { route: 'login', labelKey: 'nav.login' },
         { route: 'landing', labelKey: 'nav.landing' },
         { route: 'resources', labelKey: 'nav.resources' },
-        { route: 'breathing', labelKey: 'nav.breathing' },
-        { route: 'login', labelKey: 'nav.login' }
+        { route: 'breathing', labelKey: 'nav.breathing' }
       ];
     }
 
@@ -41,8 +41,46 @@
   }
 
   function renderChrome() {
-    const { state, t } = root.MindCareState;
+    const { state, t, escapeHtml } = root.MindCareState;
     const doc = root.document;
+
+    const isLoginScreen = state.route === 'login' && !state.user;
+    if (doc.body) {
+      doc.body.classList.toggle('is-login-screen', isLoginScreen);
+    }
+
+    // Move top controls into floating corner pill during full-screen login,
+    // or back into header bar on all other pages so IDs remain unique & wired.
+    const topControlsSlot = doc.getElementById('top-controls-slot');
+    const floatingBar = doc.getElementById('login-floating-bar');
+    const headerBar = doc.querySelector('.top-bar-inner');
+
+    if (floatingBar && topControlsSlot && headerBar) {
+      if (isLoginScreen) {
+        if (topControlsSlot.parentNode !== floatingBar) {
+          floatingBar.appendChild(topControlsSlot);
+        }
+        let resLink = /** @type {HTMLButtonElement | null} */ (
+          floatingBar.querySelector('[data-nav-route="resources"]')
+        );
+        if (!resLink) {
+          resLink = doc.createElement('button');
+          resLink.type = 'button';
+          resLink.className = 'btn btn-ghost btn-sm';
+          resLink.setAttribute('data-nav-route', 'resources');
+          floatingBar.insertBefore(resLink, topControlsSlot);
+        }
+        resLink.textContent = t('nav.resources');
+        floatingBar.classList.remove('hidden');
+      } else {
+        floatingBar.classList.add('hidden');
+        const extraRes = floatingBar.querySelector('[data-nav-route="resources"]');
+        if (extraRes) extraRes.remove();
+        if (topControlsSlot.parentNode !== headerBar) {
+          headerBar.appendChild(topControlsSlot);
+        }
+      }
+    }
 
     const skip = doc.getElementById('skip-link');
     if (skip) skip.textContent = t('app.skipToContent');
@@ -50,7 +88,7 @@
     if (brandTitle) brandTitle.textContent = t('app.title');
     const brandSub = doc.getElementById('brand-subtitle');
     if (brandSub) brandSub.textContent = t('app.subtitle');
-    const langSelect = doc.getElementById('lang-select');
+    const langSelect = /** @type {HTMLSelectElement | null} */ (doc.getElementById('lang-select'));
     if (langSelect) langSelect.value = state.lang;
     const langLabel = doc.getElementById('lang-label');
     if (langLabel) langLabel.textContent = t('app.languageLabel');
@@ -71,14 +109,14 @@
     const navHtml = items
       .map((item) => {
         const active = state.route === item.route ? ' active' : '';
-        return `<button type="button" class="nav-pill${active}" data-nav-route="${item.route}">${root.MindCareState.escapeHtml(
+        return `<button type="button" class="nav-pill${active}" data-nav-route="${item.route}">${escapeHtml(
           t(item.labelKey)
         )}</button>`;
       })
       .join('');
 
     const logoutBtn = state.user
-      ? `<button type="button" class="nav-pill" data-action="logout">${root.MindCareState.escapeHtml(
+      ? `<button type="button" class="nav-pill" data-action="logout">${escapeHtml(
           t('app.logout')
         )}</button>`
       : '';
@@ -90,8 +128,8 @@
   }
 
   function renderHelplinesBlock(helplines) {
-    const { t, escapeHtml } = root.MindCareState;
-    const h = helplines || (root.MindCareState.state.publicConfig && root.MindCareState.state.publicConfig.helplines);
+    const { t, escapeHtml, state } = root.MindCareState;
+    const h = helplines || (state.publicConfig && state.publicConfig.helplines);
     if (!h) {
       return `<div class="banner banner-danger">
         <strong>112</strong> — ${escapeHtml(t('helpline.india112.name'))}<br/>

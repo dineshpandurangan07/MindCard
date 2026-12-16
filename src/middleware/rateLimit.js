@@ -1,4 +1,4 @@
-const rateLimit = require('express-rate-limit');
+const rateLimit = /** @type {any} */ (require('express-rate-limit'));
 
 const authPostLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,

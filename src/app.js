@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
-const helmet = require('helmet');
+const helmet = /** @type {any} */ (require('helmet'));
 const cors = require('cors');
 const { getConfig } = require('./config/env');
 const { apiNotFound, errorHandler } = require('./middleware/errorHandler');
@@ -16,6 +16,7 @@ const assistantRoutes = require('./routes/assistant');
 const counsellorRoutes = require('./routes/counsellor');
 const adminRoutes = require('./routes/admin');
 
+/** @param {{ ensureDb?: () => Promise<void> }} [options] */
 function createApp({ ensureDb } = {}) {
   const app = express();
   const cfg = getConfig();

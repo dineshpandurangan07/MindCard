@@ -3,50 +3,67 @@
     <svg class="auth-scene-art" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c6d6e1"/>
-          <stop offset="55%" stop-color="#9cb5c5"/>
-          <stop offset="100%" stop-color="#698596"/>
+          <stop offset="0%" stop-color="#c3d3de"/>
+          <stop offset="52%" stop-color="#9cb5c4"/>
+          <stop offset="100%" stop-color="#6c899a"/>
         </linearGradient>
         <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(226,236,243,0.05)"/>
-          <stop offset="100%" stop-color="rgba(226,236,243,0.45)"/>
+          <stop offset="0%" stop-color="rgba(220,232,240,0.06)"/>
+          <stop offset="100%" stop-color="rgba(220,232,240,0.48)"/>
         </linearGradient>
       </defs>
       <rect width="1200" height="720" fill="url(#skyGrad)"/>
       <!-- Distant misty mountains -->
-      <path d="M0 440 L170 210 L320 340 L510 180 L710 360 L920 220 L1100 320 L1200 260 L1200 720 L0 720 Z" fill="#8ca6b6" opacity="0.72"/>
-      <path d="M0 490 L220 320 L420 420 L650 260 L870 390 L1050 280 L1200 370 L1200 720 L0 720 Z" fill="#6d8a9c" opacity="0.8"/>
-      <rect y="360" width="1200" height="220" fill="url(#mistGrad)"/>
-      <!-- Central silhouette canopy tree behind the glass card -->
-      <g fill="#152632" opacity="0.9">
-        <rect x="560" y="250" width="52" height="390" rx="14"/>
-        <path d="M565 290 L460 190 L485 180 L578 265 Z"/>
-        <path d="M602 275 L710 175 L730 190 L608 300 Z"/>
-        <circle cx="420" cy="180" r="88"/>
-        <circle cx="515" cy="125" r="108"/>
-        <circle cx="625" cy="120" r="112"/>
-        <circle cx="725" cy="185" r="90"/>
-        <circle cx="330" cy="240" r="76"/>
-        <circle cx="790" cy="250" r="74"/>
-        <ellipse cx="575" cy="180" rx="235" ry="95"/>
+      <path d="M0 430 L165 225 L315 350 L505 185 L715 355 L915 215 L1100 325 L1200 250 L1200 720 L0 720 Z" fill="#8ca6b6" opacity="0.72"/>
+      <path d="M0 495 L220 330 L430 430 L660 265 L865 395 L1065 290 L1200 375 L1200 720 L0 720 Z" fill="#6b899b" opacity="0.84"/>
+      <rect y="365" width="1200" height="225" fill="url(#mistGrad)"/>
+
+      <!-- Giant central silhouette canopy tree behind glass card -->
+      <g fill="#122430" opacity="0.96">
+        <rect x="572" y="255" width="44" height="420" rx="12"/>
+        <path d="M575 305 L445 190 L470 176 L588 275 Z"/>
+        <path d="M602 285 L725 170 L748 186 L610 315 Z"/>
+        <path d="M584 260 L545 135 L575 130 L600 255 Z"/>
+        <circle cx="385" cy="175" r="76"/>
+        <circle cx="468" cy="128" r="96"/>
+        <circle cx="575" cy="108" r="108"/>
+        <circle cx="688" cy="122" r="98"/>
+        <circle cx="776" cy="178" r="78"/>
+        <circle cx="315" cy="238" r="68"/>
+        <circle cx="835" cy="235" r="64"/>
+        <circle cx="290" cy="298" r="46"/>
+        <circle cx="852" cy="292" r="44"/>
+        <ellipse cx="585" cy="186" rx="255" ry="96"/>
       </g>
-      <!-- Secondary trees & hills -->
-      <path d="M0 575 Q280 515 580 565 T1200 545 L1200 720 L0 720 Z" fill="#3c5666"/>
-      <g fill="#2d4654" opacity="0.85">
-        <rect x="195" y="470" width="10" height="80"/>
-        <ellipse cx="200" cy="465" rx="68" ry="24"/>
-        <rect x="975" y="455" width="12" height="90"/>
-        <ellipse cx="981" cy="450" rx="76" ry="26"/>
-        <rect x="855" y="485" width="8" height="65"/>
-        <ellipse cx="859" cy="482" rx="48" ry="18"/>
+
+      <!-- Mid-ground hills & flat-topped acacia trees -->
+      <path d="M0 578 Q295 512 605 568 T1200 544 L1200 720 L0 720 Z" fill="#466272"/>
+      <g fill="#2b4554" opacity="0.9">
+        <rect x="218" y="486" width="8" height="62"/>
+        <path d="M150 488 Q222 454 294 488 Q222 496 150 488 Z"/>
+        <rect x="874" y="492" width="7" height="58"/>
+        <path d="M824 494 Q877 464 932 494 Q877 500 824 494 Z"/>
+        <rect x="996" y="458" width="10" height="84"/>
+        <path d="M918 460 Q1001 420 1084 460 Q1001 470 918 460 Z"/>
       </g>
-      <!-- Foreground calm hill & gentle botanicals -->
-      <path d="M0 625 Q340 570 670 615 T1200 590 L1200 720 L0 720 Z" fill="#182b37"/>
-      <g fill="#0f1d26">
-        <circle cx="95" cy="685" r="46"/>
-        <circle cx="170" cy="698" r="34"/>
-        <circle cx="1060" cy="682" r="48"/>
-        <circle cx="1140" cy="694" r="38"/>
+
+      <!-- Left & Right Antelope/Deer silhouettes framing the card -->
+      <g fill="#122430">
+        <!-- Left antelope facing right with curved horns -->
+        <path d="M275 720 L292 605 C292 580 302 560 326 542 L344 504 C346 492 340 480 330 470 C314 446 300 412 318 378 C312 406 322 436 338 462 C346 452 356 430 368 412 C372 406 364 432 356 458 L382 472 C394 478 392 488 378 492 L360 494 L356 544 C378 564 388 594 388 632 L392 720 Z"/>
+        <!-- Right antelope facing slightly left -->
+        <path d="M748 720 L744 635 C744 592 756 565 776 546 L776 496 L758 490 C748 486 748 476 760 470 L784 456 C776 430 770 404 776 410 C786 426 794 448 802 460 C818 434 826 404 820 376 C838 410 824 444 808 468 C800 480 794 492 798 504 L816 544 C844 568 854 600 854 646 L854 720 Z"/>
+      </g>
+
+      <!-- Foreground dark ridge & botanical foliage -->
+      <path d="M0 628 Q350 572 680 618 T1200 592 L1200 720 L0 720 Z" fill="#182b37"/>
+      <g fill="#0c1a23">
+        <path d="M0 720 L0 645 Q45 615 72 652 Q98 618 135 660 Q180 632 225 680 L255 720 Z"/>
+        <path d="M965 720 L995 665 Q1038 625 1072 662 Q1115 615 1158 652 L1200 630 L1200 720 Z"/>
+        <circle cx="655" cy="656" r="18" opacity="0.55"/>
+        <rect x="653" y="672" width="4" height="48" opacity="0.7"/>
+        <circle cx="715" cy="672" r="14" opacity="0.5"/>
+        <rect x="713" y="684" width="3" height="36" opacity="0.7"/>
       </g>
     </svg>
   `;

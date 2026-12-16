@@ -2,7 +2,7 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
-    root.MindCareI18n = factory();
+    /** @type {any} */ (root).MindCareI18n = factory();
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const LOCALES = {

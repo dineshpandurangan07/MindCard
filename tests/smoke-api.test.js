@@ -9,6 +9,11 @@ const { createApp } = require('../src/app');
 const { detectCrisis } = require('../src/services/crisisDetector');
 const { scorePhq9, scoreGad7, scoreAcademicPressure } = require('../src/services/assessmentsData');
 
+/**
+ * @param {string} baseUrl
+ * @param {string} path
+ * @param {{ method?: string, body?: any, headers?: Record<string, string> }} [options]
+ */
 async function request(baseUrl, path, { method = 'GET', body, headers = {} } = {}) {
   const res = await fetch(`${baseUrl}${path}`, {
     method,
@@ -26,8 +31,8 @@ async function request(baseUrl, path, { method = 'GET', body, headers = {} } = {
 async function run() {
   const app = createApp();
   const server = http.createServer(app);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(undefined)));
+  const { port } = /** @type {import('net').AddressInfo} */ (server.address());
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {

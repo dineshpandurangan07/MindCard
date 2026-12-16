@@ -221,7 +221,7 @@ router.post(
         }
       });
 
-      return res.status(201).json({ user: user.toSafeProfile() });
+      return res.status(201).json({ user: /** @type {any} */ (user).toSafeProfile() });
     } catch (err) {
       return next(err);
     }
@@ -254,7 +254,7 @@ router.patch(
           error: { code: 'NOT_FOUND', message: 'User not found.' }
         });
       }
-      return res.json({ user: user.toSafeProfile() });
+      return res.json({ user: /** @type {any} */ (user).toSafeProfile() });
     } catch (err) {
       return next(err);
     }

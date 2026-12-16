@@ -7,7 +7,7 @@ function handleValidation(req, res, next) {
   }
 
   const details = result.array({ onlyFirstError: true }).map((err) => ({
-    field: err.path || err.param || 'body',
+    field: /** @type {any} */ (err).path || /** @type {any} */ (err).param || 'body',
     message: err.msg
   }));
 

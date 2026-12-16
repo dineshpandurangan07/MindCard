@@ -21,7 +21,7 @@ function signToken(user, { rememberMe = true } = {}) {
       role: user.role
     },
     jwtSecret,
-    { expiresIn: rememberMe ? jwtExpiresIn : '12h' }
+    { expiresIn: /** @type {any} */ (rememberMe ? jwtExpiresIn : '12h') }
   );
 }
 
@@ -76,7 +76,7 @@ router.post(
       const token = signToken(user, { rememberMe: true });
       return res.status(201).json({
         token,
-        user: user.toSafeProfile()
+        user: /** @type {any} */ (user).toSafeProfile()
       });
     } catch (err) {
       return next(err);
@@ -130,7 +130,7 @@ router.post(
       const token = signToken(user, { rememberMe });
       return res.json({
         token,
-        user: user.toSafeProfile()
+        user: /** @type {any} */ (user).toSafeProfile()
       });
     } catch (err) {
       return next(err);

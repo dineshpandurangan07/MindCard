@@ -300,7 +300,8 @@ router.delete(
 // GET /api/student/safety-plan
 router.get('/safety-plan', async (req, res, next) => {
   try {
-    let plan = await SafetyPlan.findOne({ userId: req.user._id });
+    /** @type {any} */
+    let plan = await SafetyPlan.findOne({ userId: req.user._id }).lean();
     if (!plan) {
       plan = {
         warningSigns: [],

@@ -134,7 +134,8 @@
 
     // Wire global persistent UI controls (no inline handlers)
     doc.getElementById('lang-select').addEventListener('change', (e) => {
-      setLang(e.target.value);
+      const target = /** @type {HTMLSelectElement | null} */ (e.target);
+      if (target) setLang(target.value);
       renderCurrentView();
     });
 
@@ -156,16 +157,18 @@
     });
 
     doc.addEventListener('click', (e) => {
-      const navTarget = e.target.closest('[data-nav-route]');
+      const target = /** @type {HTMLElement | null} */ (e.target);
+      if (!target || typeof target.closest !== 'function') return;
+      const navTarget = target.closest('[data-nav-route]');
       if (navTarget) {
         navigate(navTarget.getAttribute('data-nav-route'));
         return;
       }
-      const actionTarget = e.target.closest('[data-action="logout"]');
+      const actionTarget = target.closest('[data-action="logout"]');
       if (actionTarget) {
         setToken('');
         state.user = null;
-        navigate('landing');
+        navigate('login');
       }
     });
 

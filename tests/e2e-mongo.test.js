@@ -27,6 +27,11 @@ async function resolveMongoServer() {
   };
 }
 
+/**
+ * @param {string} baseUrl
+ * @param {string} path
+ * @param {{ method?: string, token?: string, body?: any }} [options]
+ */
 async function api(baseUrl, path, { method = 'GET', token, body } = {}) {
   const res = await fetch(`${baseUrl}${path}`, {
     method,
@@ -60,8 +65,8 @@ async function run() {
   await connectDB(mongoInfo.uri);
   const app = createApp();
   const server = http.createServer(app);
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(undefined)));
+  const { port } = /** @type {import('net').AddressInfo} */ (server.address());
   const baseUrl = `http://127.0.0.1:${port}`;
 
   try {
